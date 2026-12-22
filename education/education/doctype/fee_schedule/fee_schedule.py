@@ -279,6 +279,47 @@ def get_customer_from_student(student_id):
     return frappe.db.get_value("Student", student.name, "customer")
 
 
+TUITION_FEE_CATEGORY = "Tuition Fee"
+
+
+def get_tuition_fee_items(fee_schedule):
+    """Item codes of the Tuition Fee components in this Fee Schedule."""
+    return {
+        item
+        for item in frappe.get_all(
+            "Fee Component",
+            filters={
+                "parent": fee_schedule,
+                "parenttype": "Fee Schedule",
+                "fees_category": TUITION_FEE_CATEGORY,
+            },
+            pluck="item",
+        )
+        if item
+    }
+
+
+def apply_tuition_fee_override(fees_doc, student_id, fee_schedule):
+    """Replace the Tuition Fee component price with the student's tuition_fee.
+
+    Works on Sales Invoices and Sales Orders mapped from the Fee
+    Schedule: items are matched on the item codes of the Tuition Fee
+    components, since fees_category is not carried onto the item rows.
+    """
+    tuition_fee_items = get_tuition_fee_items(fee_schedule)
+
+    if not tuition_fee_items:
+        return
+
+    student_tuition_fee = flt(frappe.db.get_value("Student", student_id, "tuition_fee"))
+
+    if student_tuition_fee <= 0:
+        return
+
+    for item in fees_doc.items:
+        if item.item_code in tuition_fee_items:
+            item.price_list_rate = student_tuition_fee
+
 def get_fees_mapped_doc(fee_schedule, doctype, student_id, customer):
     # add variables here for the posting date and all which is mentioned below and then use it in the table_map
     table_map = {
@@ -321,6 +362,7 @@ def get_fees_mapped_doc(fee_schedule, doctype, student_id, customer):
     )
     doc.student = student_id
     doc.customer = customer
+    apply_tuition_fee_override(doc, student_id, fee_schedule)
     return doc
 
 
