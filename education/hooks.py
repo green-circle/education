@@ -3,12 +3,12 @@ from frappe import _
 from . import __version__ as app_version
 
 app_name = "education"
-app_title = "Education"
+app_title = "Baab"
 app_publisher = "Frappe Technologies Pvt. Ltd."
 app_description = "Education"
 app_icon = "octicon octicon-file-directory"
 app_color = "grey"
-app_email = "hello@frappe.io"
+app_email = "hello@greensync.dev"
 app_license = "GNU GPL V3"
 
 required_apps = ["erpnext"]
@@ -16,8 +16,8 @@ required_apps = ["erpnext"]
 add_to_apps_screen = [
     {
         "name": "education",
-        "logo": "/assets/education/edu-logo.svg",
-        "title": "Education",
+        "logo": "/assets/education/baab-logo.svg",
+        "title": "Baab",
         "route": "/desk/education",
         "has_permission": "education.api.permissions.has_app_permission",
     }
@@ -194,13 +194,32 @@ has_permission = {
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+    "Student Log": {
+        "after_insert": "education.utils.events.on_student_log_created",
+    },
+
+    "Student Group": {
+        "on_update": "education.utils.events.on_student_group_updated"
+    },
+    "Newsletter": {
+        "on_update": "education.utils.events.on_newsletter_sent"
+    },
+    "Student Leave Application": {
+        "on_submit": "education.utils.events.on_leave_application_submit"
+    },
+
+    "Student Attendance": {
+        "on_submit": "education.utils.events.on_student_attendance_submit"
+    },
+
+    "Sales Invoice": {
+        "on_submit": "education.utils.events.on_sales_invoice_submit"
+    },
+    "Payment Entry": {
+        "on_submit": "education.utils.events.on_payment_entry_submit"
+    }
+}
 
 # Scheduled Tasks
 # ---------------
@@ -231,9 +250,28 @@ before_tests = "education.education.test_utils.before_tests"
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "education.event.get_events"
-# }
+override_whitelisted_methods = {
+	"baab.v1.push_notification.subscribe": "education.api.v1.push_notification.subscribe",
+    "baab.v1.auth.get_logged_user_with_roles": "education.api.v1.auth.get_logged_user_with_roles",
+    "baab.v1.auth.firebase_login": "education.api.v1.auth.firebase_login",
+    "baab.v1.academic.get_course_schedule_for_student": "education.api.v1.academic.get_course_schedule_for_student",
+    "baab.v1.group.get_group_context": "education.api.v1.group.get_group_context",
+    "baab.v1.guardian.get_guardian_portal_context": "education.api.v1.guardian.get_guardian_portal_context",
+
+    "baab.v1.invoices.get_students_invoices": "education.api.v1.invoices.get_students_invoices",
+    "baab.v1.student.get_student_leaves": "education.api.v1.student.get_student_leaves",
+    "baab.v1.student.apply_leave": "education.api.v1.student.apply_leave",
+    "baab.v1.school.get_school_context": "education.api.v1.school.get_school_context",
+    "baab.v1.student.get_student_groups": "education.api.v1.student.get_student_groups",
+
+    "baab.v1.student.get_students": "education.api.v1.student.get_students",
+    "baab.v1.student.get_student_details": "education.api.v1.student.get_student_details",
+    "baab.v1.student.get_student_attendance": "education.api.v1.student.get_student_attendance",
+    "baab.v1.guardian.get_guardian_portal_context": "education.api.v1.guardian.get_guardian_portal_context",
+    "baab.v1.student.get_student_assessment_results": "education.api.v1.student.get_student_assessment_results",
+    "baab.v1.student.get_student_logs": "education.api.v1.student.get_student_logs",
+    "baab.v1.student.get_student_summary": "education.api.v1.student.get_student_summary",
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,

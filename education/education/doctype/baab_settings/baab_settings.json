@@ -1,0 +1,310 @@
+{
+    "actions": [],
+    "creation": "2026-12-20 12:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "tab_details",
+        "html_details_intro",
+        "section_general",
+        "enabled",
+        "push_project_name",
+        "institute_code",
+        "section_push_notifications",
+        "auto_subscribe_on_group_update",
+        "notify_class_updates",
+        "notify_student_logs",
+        "notify_leave_applications",
+        "notify_absence_marks",
+        "notify_invoices",
+        "notify_payment_entries",
+        "tab_baab_settings",
+        "html_baab_intro",
+        "section_baab_profile",
+        "baab_school_name",
+        "baab_school_short_name",
+        "baab_logo",
+        "baab_primary_color",
+        "baab_contact_phone",
+        "baab_contact_email",
+        "baab_address",
+        "baab_website",
+        "section_baab_academic",
+        "baab_attendance_threshold",
+        "baab_absence_alert_threshold",
+        "baab_leave_window_days",
+        "baab_working_days",
+        "section_baab_app_content",
+        "baab_show_group_people",
+        "baab_show_attendance_percent",
+        "baab_show_fee_balance",
+        "baab_show_assessment_results",
+        "baab_play_store_url",
+        "baab_app_store_url"
+    ],
+    "fields": [
+        {
+            "fieldname": "tab_details",
+            "fieldtype": "Tab Break",
+            "label": "Details"
+        },
+        {
+            "fieldname": "html_details_intro",
+            "fieldtype": "HTML",
+            "options": "<p class=\"text-muted\">General configuration for the Baab mobile app backend: integration switch, relay server, push notification events and user sync.</p>"
+        },
+        {
+            "fieldname": "section_general",
+            "fieldtype": "Section Break",
+            "label": "General"
+        },
+        {
+            "default": "1",
+            "description": "Master switch for the Baab integration (API endpoints, push notifications, user sync).",
+            "fieldname": "enabled",
+            "fieldtype": "Check",
+            "label": "Enabled"
+        },
+        {
+            "default": "baab",
+            "description": "Must exactly match the PWA Push project name configured on the relay server.",
+            "fieldname": "push_project_name",
+            "fieldtype": "Data",
+            "read_only": 1,
+            "label": "Push Project Name"
+        },
+        {
+            "default": "",
+            "description": "Unique identifier for the institute to locate. Do not change unless you know what you are doing.",
+            "fieldname": "institute_code",
+            "fieldtype": "Data",
+            "label": "Institute Code"
+        },
+        {
+            "fieldname": "section_push_notifications",
+            "fieldtype": "Section Break",
+            "label": "Push Notifications"
+        },
+        {
+            "default": "1",
+            "description": "When a Student Group is saved, subscribe its students and guardians to the class_{group} topic.",
+            "fieldname": "auto_subscribe_on_group_update",
+            "fieldtype": "Check",
+            "label": "Auto-subscribe on Student Group Update"
+        },
+        {
+            "default": "1",
+            "description": "Notify the class topic when a Newsletter is sent to the group's email group.",
+            "fieldname": "notify_class_updates",
+            "fieldtype": "Check",
+            "label": "Notify Class Updates (Newsletter)"
+        },
+        {
+            "default": "1",
+            "description": "Notify guardians when a Student Log is created.",
+            "fieldname": "notify_student_logs",
+            "fieldtype": "Check",
+            "label": "Notify Student Logs"
+        },
+        {
+            "default": "1",
+            "description": "Notify guardians when a Leave Application is submitted.",
+            "fieldname": "notify_leave_applications",
+            "fieldtype": "Check",
+            "label": "Notify Leave Applications"
+        },
+        {
+            "default": "1",
+            "description": "Notify guardians when a Student Attendance is submitted with status Absent.",
+            "fieldname": "notify_absence_marks",
+            "fieldtype": "Check",
+            "label": "Notify Absence Marks"
+        },
+        {
+            "default": "1",
+            "description": "Notify guardians when a Sales Invoice is submitted for a student.",
+            "fieldname": "notify_invoices",
+            "fieldtype": "Check",
+            "label": "Notify Invoices"
+        },
+        {
+            "default": "1",
+            "description": "Notify guardians when a Payment Entry is submitted (payment confirmation).",
+            "fieldname": "notify_payment_entries",
+            "fieldtype": "Check",
+            "label": "Notify Payment Entries"
+        },
+        {
+            "fieldname": "tab_baab_settings",
+            "fieldtype": "Tab Break",
+            "label": "Baab Settings"
+        },
+        {
+            "fieldname": "html_baab_intro",
+            "fieldtype": "HTML",
+            "options": "<p class=\"text-muted\">Client-school profile for Baab used across the Baab mobile app: branding, contact, academic policy and app content.</p>"
+        },
+        {
+            "fieldname": "section_baab_profile",
+            "fieldtype": "Section Break",
+            "label": "School Profile"
+        },
+        {
+            "description": "Display name of the client school shown in the mobile app.",
+            "fieldname": "baab_school_name",
+            "fieldtype": "Data",
+            "label": "School Name"
+        },
+        {
+            "description": "Abbreviation used where space is limited (app title, notification headings).",
+            "fieldname": "baab_school_short_name",
+            "fieldtype": "Data",
+            "label": "Short Name"
+        },
+        {
+            "fieldname": "baab_logo",
+            "fieldtype": "Attach Image",
+            "label": "Logo"
+        },
+        {
+            "default": "#1E7A3C",
+            "description": "Hex color (e.g. #1E7A3C) used for branding in the mobile app.",
+            "fieldname": "baab_primary_color",
+            "fieldtype": "Color",
+            "label": "Primary Color"
+        },
+        {
+            "fieldname": "baab_contact_phone",
+            "fieldtype": "Data",
+            "label": "Contact Phone"
+        },
+        {
+            "fieldname": "baab_contact_email",
+            "fieldtype": "Data",
+            "label": "Contact Email",
+            "options": "Email"
+        },
+        {
+            "fieldname": "baab_address",
+            "fieldtype": "Small Text",
+            "label": "Address"
+        },
+        {
+            "fieldname": "baab_website",
+            "fieldtype": "Data",
+            "label": "Website",
+            "options": "URL"
+        },
+        {
+            "fieldname": "section_baab_academic",
+            "fieldtype": "Section Break",
+            "label": "Academic Policy"
+        },
+        {
+            "default": "75",
+            "description": "Minimum attendance percent. Below this the app flags the student and guardians.",
+            "fieldname": "baab_attendance_threshold",
+            "fieldtype": "Percent",
+            "label": "Attendance Threshold"
+        },
+        {
+            "default": "3",
+            "description": "Number of consecutive absent days before an escalation alert is sent.",
+            "fieldname": "baab_absence_alert_threshold",
+            "fieldtype": "Int",
+            "label": "Consecutive Absences Before Alert"
+        },
+        {
+            "default": "7",
+            "description": "Maximum days ahead a leave can be applied for without extra approval.",
+            "fieldname": "baab_leave_window_days",
+            "fieldtype": "Int",
+            "label": "Leave Application Window (days)"
+        },
+        {
+            "description": "Weekly working days, e.g. Monday to Friday.",
+            "fieldname": "baab_working_days",
+            "fieldtype": "Data",
+            "label": "Working Days"
+        },
+        {
+            "fieldname": "section_baab_app_content",
+            "fieldtype": "Section Break",
+            "label": "App Content & Links"
+        },
+        {
+            "default": 1,
+            "description": "Show the group people.",
+            "fieldname": "baab_show_group_people",
+            "fieldtype": "Check",
+            "label": "Show Group People"
+        },
+        {
+            "default": "1",
+            "description": "Show the attendance percent card on the student dashboard.",
+            "fieldname": "baab_show_attendance_percent",
+            "fieldtype": "Check",
+            "label": "Show Attendance Percent"
+        },
+        {
+            "default": "1",
+            "description": "Show the outstanding fee balance card on the student dashboard.",
+            "fieldname": "baab_show_fee_balance",
+            "fieldtype": "Check",
+            "label": "Show Fee Balance"
+        },
+        {
+            "default": "1",
+            "description": "Show assessment results in the app.",
+            "fieldname": "baab_show_assessment_results",
+            "fieldtype": "Check",
+            "label": "Show Assessment Results"
+        },
+        {
+            "fieldname": "baab_play_store_url",
+            "fieldtype": "Data",
+            "label": "Play Store URL",
+            "options": "URL"
+        },
+        {
+            "fieldname": "baab_app_store_url",
+            "fieldtype": "Data",
+            "label": "App Store URL",
+            "options": "URL"
+        }
+    ],
+    "index_web_pages_for_search": 0,
+    "issingle": 1,
+    "links": [],
+    "modified": "2026-12-20 12:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "Education",
+    "name": "Baab Settings",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "Education Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1
+}

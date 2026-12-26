@@ -102,6 +102,8 @@
             "label": "Tuition Fee",
             "in_list_view": 1,
             "precision": "2",
+            "permlevel": 1,
+            "description": "Tuition fee for the student.",
             "default": "-1"
         },
         {
@@ -401,6 +403,18 @@
             "report": 1,
             "role": "Guardian",
             "share": 1
+        },
+        {
+            "permlevel": 1,
+            "read": 1,
+            "write": 1,
+            "role": "Academics User"
+        },
+        {
+            "permlevel": 1,
+            "read": 1,
+            "role": "System Manager",
+            "write": 1
         }
     ],
     "row_format": "Dynamic",
